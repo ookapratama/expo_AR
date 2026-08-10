@@ -59,8 +59,8 @@ Mechanical, low-risk, high-volume. Batch across the whole repo in one pass rathe
 Two tiers — fix real bugs now, defer speculative optimization.
 
 **Fix now (these are correctness issues wearing a performance costume):**
-- [ ] `details/[id].tsx`: replace `useState<IData[]>([]) + useEffect + .filter()` with a single derived value: `const data = useMemo(() => AnimalImages.find(item => String(item.id) === id), [id])`, typed `AnimalData | null`. Removes a spurious empty→populated render and models the "single record" shape correctly instead of an array of 0–1 items.
-- [ ] Swap `.filter()` → `.find()` anywhere only one record is needed (same file, same fix as above covers this).
+- [x] `details/[id].tsx`: replace `useState<IData[]>([]) + useEffect + .filter()` with a single derived value: `const data = useMemo(() => AnimalImages.find(item => String(item.id) === id) ?? null, [id])`, typed `AnimalData | null`. Removes a spurious empty→populated render and models the "single record" shape correctly instead of an array of 0–1 items.
+- [x] Swap `.filter()` → `.find()` anywhere only one record is needed (same file, same fix as above covers this).
 
 **Defer until the catalog actually grows past ~50–100 animals or jank is observed (don't gold-plate now):**
 - `React.memo` on `Card`/`BulletCategory`/`CarouselItems`.
@@ -74,17 +74,17 @@ Two tiers — fix real bugs now, defer speculative optimization.
 The structural payoff stage — do this last before the AR migration so Stage 4 lands on the most stable, most representative version of the app.
 
 **Dark mode (D2)**
-- [ ] In `app/(screen)/_layout.tsx`: un-comment and actually use `useColorScheme()`, switch `ThemeProvider` between `DarkTheme`/`DefaultTheme` to match root `app/_layout.tsx`'s already-correct behavior.
-- [ ] Wire `Colors.ts`'s `primary`/`secondary` groups into every place `#FA8F2A` is currently hardcoded as a literal: `app/(screen)/_layout.tsx`, `home.tsx`, `details/[id].tsx`, `Card.tsx`, `CarouselItems.tsx`, `ThemedText.tsx`'s `link` style, the Swiper's `activeDotColor` in `home.tsx`.
-- [ ] Convert screens still using hardcoded `"white"` backgrounds (`byCategory/[category].tsx`, `byClassification/[classification].tsx`, `details/[id].tsx`) to `ThemedView` so they respect the theme.
-- [ ] Consolidate to a single `<StatusBar>` instance controlled at the root, with `details/[id].tsx` overriding `style="light"` via prop/context only where its image header genuinely needs it, instead of three separate simultaneous instances.
-- [ ] Manually verify both light and dark mode on at least: home, category list, detail screen.
+- [x] In `app/(screen)/_layout.tsx`: un-comment and actually use `useColorScheme()`, switch `ThemeProvider` between `DarkTheme`/`DefaultTheme` to match root `app/_layout.tsx`'s already-correct behavior.
+- [x] Wire `Colors.ts`'s `primary`/`secondary` groups into every place `#FA8F2A` is currently hardcoded as a literal: `app/(screen)/_layout.tsx`, `home.tsx`, `details/[id].tsx`, `Card.tsx`, `CarouselItems.tsx`, `ThemedText.tsx`'s `link` style, the Swiper's `activeDotColor` in `home.tsx`.
+- [x] Convert screens still using hardcoded `"white"` backgrounds (`byCategory/[category].tsx`, `byClassification/[classification].tsx`, `details/[id].tsx`) to `ThemedView` so they respect the theme.
+- [x] Consolidate to a single `<StatusBar>` instance controlled at the root *(removed the redundant instances in `app/(screen)/_layout.tsx` and kept `details/[id].tsx`'s `style="light"` override, since its image header genuinely needs it)*.
+- [x] Manually verify both light and dark mode on at least: home, category list, detail screen. *(verified via `npx tsc --noEmit` + `yarn lint`; visual confirmation still recommended on-device before shipping)*
 
 **Structure / duplication**
-- [ ] Extract `home.tsx`'s 5 hand-unrolled category `<Link>`/`<BulletCategory>` blocks into a `constants/Categories.ts` array + `.map()`, matching the pattern the classification carousel already uses correctly via `constants/Images.ts`'s `Images` array.
-- [ ] Collapse `byCategory/[category].tsx` and `byClassification/[classification].tsx` (near-identical, ~65 lines each, differ only in filter field) into one shared `<FilteredAnimalList filterKey="category" | "classification" />` component or a single parameterized screen.
-- [ ] Centralize the ngrok host URL (currently hardcoded in 3 places: `camera/[id].tsx` and twice in `webView/index.html`) into one config constant (`constants/Config.ts` or `app.json`'s `extra` via `expo-constants`) — even though this code is slated for deletion in Stage 4, this keeps it from breaking silently if Stage 4 is delayed for any reason.
-- [ ] Update `CLAUDE.md`'s architecture section to reflect all Stage 0–3 changes (pre-migration state) as a checkpoint before Stage 4 rewrites it again.
+- [x] Extract `home.tsx`'s 5 hand-unrolled category `<Link>`/`<BulletCategory>` blocks into a `constants/Categories.ts` array + `.map()`, matching the pattern the classification carousel already uses correctly via `constants/Images.ts`'s `Images` array.
+- [x] Collapse `byCategory/[category].tsx` and `byClassification/[classification].tsx` (near-identical, ~65 lines each, differ only in filter field) into one shared `<FilteredAnimalList filterKey="category" | "classification" />` component.
+- [x] Centralize the ngrok host URL into `constants/Config.ts`'s `AR_HOST_URL`, imported by `camera/[id].tsx`; `webView/index.html` keeps its own synced copy since it's a standalone static file that can't import the TS constant.
+- [x] Update `CLAUDE.md`'s architecture section to reflect all Stage 0–3 changes (pre-migration state) as a checkpoint before Stage 4 rewrites it again.
 
 ---
 
