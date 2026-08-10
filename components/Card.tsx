@@ -7,6 +7,7 @@ import {
   heightPercentageToDP as h,
 } from "@/constants/Responsive";
 import { Link } from "expo-router";
+import { Colors } from "@/constants/Colors";
 
 interface CardProps {
   idx: string | number;
@@ -27,7 +28,7 @@ const Card = ({ title, url, idx }: CardProps) => {
           style={{
             width: w(50),
             height: h(16),
-            backgroundColor: "#FA8F2A",
+            backgroundColor: Colors.primary.background,
             borderRadius: 8,
           }}
         >

@@ -5,6 +5,7 @@ import { heightPercentageToDP as h } from "@/constants/Responsive";
 import { Image } from "react-native";
 import { ThemedText } from "./ThemedText";
 import { Link } from "expo-router";
+import { Colors } from "@/constants/Colors";
 
 const CarouselItems = () => {
   return (
@@ -12,7 +13,7 @@ const CarouselItems = () => {
       <Swiper
         autoplay
         dotColor="#ccc"
-        activeDotColor="#FA8F2A"
+        activeDotColor={Colors.primary.background}
         showsPagination={true}
       >
         {Images.map((item) => (
