@@ -78,7 +78,7 @@ The structural payoff stage — do this last before the AR migration so Stage 4 
 - [x] Wire `Colors.ts`'s `primary`/`secondary` groups into every place `#FA8F2A` is currently hardcoded as a literal: `app/(screen)/_layout.tsx`, `home.tsx`, `details/[id].tsx`, `Card.tsx`, `CarouselItems.tsx`, `ThemedText.tsx`'s `link` style, the Swiper's `activeDotColor` in `home.tsx`.
 - [x] Convert screens still using hardcoded `"white"` backgrounds (`byCategory/[category].tsx`, `byClassification/[classification].tsx`, `details/[id].tsx`) to `ThemedView` so they respect the theme.
 - [x] Consolidate to a single `<StatusBar>` instance controlled at the root *(removed the redundant instances in `app/(screen)/_layout.tsx` and kept `details/[id].tsx`'s `style="light"` override, since its image header genuinely needs it)*.
-- [x] Manually verify both light and dark mode on at least: home, category list, detail screen. *(verified via `npx tsc --noEmit` + `yarn lint`; visual confirmation still recommended on-device before shipping)*
+- [ ] Manually verify both light and dark mode on at least: home, category list, detail screen. *(only automated checks done so far — `npx tsc --noEmit` + `yarn lint`, 0 errors — actual on-device/simulator visual confirmation is still outstanding; do this before shipping)*
 
 **Structure / duplication**
 - [x] Extract `home.tsx`'s 5 hand-unrolled category `<Link>`/`<BulletCategory>` blocks into a `constants/Categories.ts` array + `.map()`, matching the pattern the classification carousel already uses correctly via `constants/Images.ts`'s `Images` array.
