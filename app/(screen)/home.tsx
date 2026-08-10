@@ -10,22 +10,24 @@ import { useTheme } from "react-native-paper";
 import BulletCategory from "@/components/BulletCategory";
 import CarouselItems from "@/components/CarouselItems";
 import { ImageSlides } from "@/constants/Images";
+import { Categories } from "@/constants/Categories";
 import Swiper from "react-native-swiper";
 import {
   widthPercentageToDP as w,
   heightPercentageToDP as h,
 } from "@/constants/Responsive";
+import { Colors } from "@/constants/Colors";
 
 export default function HomeScreen() {
   const theme = useTheme();
 
   return (
     <ParallaxScrollView
-      headerBackgroundColor={{ light: "#FA8F2A", dark: "#1D3D47" }}
+      headerBackgroundColor={{ light: Colors.primary.background, dark: "#1D3D47" }}
       headerImage={
         <ThemedView
           style={{ marginTop: 80, paddingHorizontal: 20 }}
-          lightColor="#FA8F2A"
+          lightColor={Colors.primary.background}
           darkColor="#1D3D47"
         >
           <ThemedText lightColor="#fff" darkColor="#000" type="subtitle">
@@ -59,66 +61,17 @@ export default function HomeScreen() {
         </ThemedView>
         {/* Category item */}
         <ThemedView style={styles.containerCategory}>
-          <Link
-            href={{
-              pathname: "/(screen)/byCategory/[category]",
-              params: { id: 1, category: "Mamalia" },
-            }}
-          >
-            <BulletCategory
-              title={"mamalia"}
-              url={require("../../assets/images/icon/mamalia.png")}
-              idx={1}
-            />
-          </Link>
-          <Link
-            href={{
-              pathname: "/(screen)/byCategory/[category]",
-              params: { id: 2, category: "Reptile" },
-            }}
-          >
-            <BulletCategory
-              title={"reptile"}
-              url={require("../../assets/images/icon/reptile.png")}
-              idx={2}
-            />
-          </Link>
-          <Link
-            href={{
-              pathname: "/(screen)/byCategory/[category]",
-              params: { id: 3, category: "Burung" },
-            }}
-          >
-            <BulletCategory
-              title={"burung"}
-              url={require("../../assets/images/icon/bird.png")}
-              idx={3}
-            />
-          </Link>
-          <Link
-            href={{
-              pathname: "/(screen)/byCategory/[category]",
-              params: { id: 4, category: "Ikan" },
-            }}
-          >
-            <BulletCategory
-              title={"ikan"}
-              url={require("../../assets/images/icon/fish.png")}
-              idx={4}
-            />
-          </Link>
-          <Link
-            href={{
-              pathname: "/(screen)/byCategory/[category]",
-              params: { id: 5, category: "Avertebrata" },
-            }}
-          >
-            <BulletCategory
-              title={"avertebrata"}
-              url={require("../../assets/images/icon/crab.png")}
-              idx={5}
-            />
-          </Link>
+          {Categories.map((item) => (
+            <Link
+              key={item.id}
+              href={{
+                pathname: "/(screen)/byCategory/[category]",
+                params: { id: item.id, category: item.category },
+              }}
+            >
+              <BulletCategory title={item.title} url={item.icon} idx={item.id} />
+            </Link>
+          ))}
         </ThemedView>
       </ThemedView>
       {/* End Cateogry hewan */}
@@ -156,7 +109,7 @@ export default function HomeScreen() {
           <Swiper
             autoplay
             dotColor="#ccc"
-            activeDotColor="#FA8F2A"
+            activeDotColor={Colors.primary.background}
             showsPagination={true}
             autoplayTimeout={4}
           >
