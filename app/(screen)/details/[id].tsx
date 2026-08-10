@@ -4,15 +4,15 @@ import { ThemedText } from "@/components/ThemedText";
 import { StatusBar } from "expo-status-bar";
 import { ThemedView } from "@/components/ThemedView";
 import { Link, useLocalSearchParams } from "expo-router";
-import { AnimalIMages } from "@/constants/Images";
+import { AnimalImages } from "@/constants/Images";
 import { ActivityIndicator, Button } from "react-native-paper";
 import { heightPercentageToDP as h } from "@/constants/Responsive";
 
 const HEADER_MAX_HEIGHT = 300;
 const HEADER_MIN_HEIGHT = 100;
 
-interface IData {
-  title: string | number;
+interface AnimalData {
+  title: string;
   desc: string;
   category: string;
   classification: string;
@@ -20,12 +20,11 @@ interface IData {
 }
 
 const Detail = () => {
-  const { id, titlex } = useLocalSearchParams<{ id: string, titlex: string }>();
-  const [data, setData] = useState<IData[]>([]);
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const [data, setData] = useState<AnimalData[]>([]);
 
   const getData = async () => {
-    // const data = await AnimalIMages.find((item) => item.id == parseInt(id));
-    const data = await AnimalIMages.filter((item) => String(item.id) === id);
+    const data = AnimalImages.filter((item) => String(item.id) === id);
     setData(data);
   };
 
@@ -125,7 +124,6 @@ const Detail = () => {
                   </ThemedText>
                 </ThemedView>
               </ThemedView>
-              <ThemedText numberOfLines={1}></ThemedText>
               <ThemedText
                 type="link"
                 style={{

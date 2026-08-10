@@ -1,4 +1,4 @@
-import { Image, StyleSheet, TouchableOpacity } from "react-native";
+import { Image, ImageSourcePropType } from "react-native";
 import React from "react";
 import { ThemedView } from "./ThemedView";
 import { ThemedText } from "./ThemedText";
@@ -6,24 +6,21 @@ import {
   widthPercentageToDP as w,
   heightPercentageToDP as h,
 } from "@/constants/Responsive";
-import { useThemeColor } from "@/hooks/useThemeColor";
 import { Link } from "expo-router";
 
-interface ICard {
+interface CardProps {
   idx: string | number;
   title: string;
-  url: undefined;
-  category?: string;
-  classification?: string;
+  url: ImageSourcePropType;
 }
 
-const Card = ({ title, url, idx }: ICard) => {
+const Card = ({ title, url, idx }: CardProps) => {
   return (
     <ThemedView style={{ marginBottom: h(2) }}>
       <Link
         href={{
           pathname: "/(screen)/details/[id]",
-          params: { id: idx, titlex: title  },
+          params: { id: idx },
         }}
       >
         <ThemedView
@@ -56,5 +53,3 @@ const Card = ({ title, url, idx }: ICard) => {
 };
 
 export default Card;
-
-const styles = StyleSheet.create({});

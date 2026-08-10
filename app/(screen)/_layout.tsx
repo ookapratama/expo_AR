@@ -3,16 +3,11 @@ import {
   DefaultTheme,
   ThemeProvider,
 } from "@react-navigation/native";
-import { Stack, useLocalSearchParams } from "expo-router";
+import { Stack } from "expo-router";
 import React from "react";
-
-// import { useColorScheme } from "@/hooks/useColorScheme";
 import { StatusBar } from "expo-status-bar";
-import { ThemedText } from "@/components/ThemedText";
 
-const stackScreen = () => {
-  // const colorScheme = useColorScheme();
-
+const ScreenLayout = () => {
   return (
     <ThemeProvider value={ DefaultTheme}>
       <Stack
@@ -45,4 +40,4 @@ const stackScreen = () => {
   );
 };
 
-export default stackScreen;
+export default ScreenLayout;

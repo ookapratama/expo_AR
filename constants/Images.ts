@@ -39,7 +39,7 @@ export const ImageSlides = [
   },
 ];
 
-export const AnimalIMages = [
+export const AnimalImages = [
   {
     id: 2,
     title: "Monyet",

@@ -1,11 +1,7 @@
 import Swiper from "react-native-swiper";
 import { ThemedView } from "./ThemedView";
 import { Images } from "@/constants/Images";
-import {
-  widthPercentageToDP as w,
-  heightPercentageToDP as h,
-} from "@/constants/Responsive";
-import FastImage from "react-native-fast-image";
+import { heightPercentageToDP as h } from "@/constants/Responsive";
 import { Image } from "react-native";
 import { ThemedText } from "./ThemedText";
 import { Link } from "expo-router";

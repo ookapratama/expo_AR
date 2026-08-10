@@ -1,15 +1,14 @@
-import { Image, TouchableOpacity } from "react-native";
+import { Image, ImageSourcePropType, TouchableOpacity } from "react-native";
 import { ThemedView } from "./ThemedView";
 import { ThemedText } from "./ThemedText";
-import { Link } from "expo-router";
 
-interface IBulletCategory {
+interface BulletCategoryProps {
   title: string;
-  url: undefined;
+  url: ImageSourcePropType;
   idx: number | string;
 }
 
-const BulletCategory = ({ title, url, idx }: IBulletCategory) => {
+const BulletCategory = ({ title, url, idx }: BulletCategoryProps) => {
   return (
     <ThemedView>
       <TouchableOpacity

@@ -6,7 +6,6 @@ import { useLocalSearchParams } from "expo-router";
 
 const ARWebView = () => {
   const { idx } = useLocalSearchParams<{ idx: string }>();
-  console.log(idx);
   const injectedJavaScript = `
     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
       navigator.mediaDevices.getUserMedia({ video: true })
@@ -37,9 +36,6 @@ const ARWebView = () => {
         onShouldStartLoadWithRequest={() => true}
         startInLoadingState={true}
         injectedJavaScript={injectedJavaScript}
-        onMessage={(event) => {
-          console.log("Message from WebView:", event.nativeEvent.data);
-        }}
         {...(Platform.OS === "ios"
           ? {
               mediaPlaybackRequiresUserAction: false,
