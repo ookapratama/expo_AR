@@ -38,6 +38,14 @@ const ScreenLayout = () => {
             headerShown: false,
           }}
         />
+        {/* Stage 4 spike (spike/viro-ar-image-marker branch) — throwaway,
+            remove this entry alongside ar-spike.tsx once the spike concludes. */}
+        <Stack.Screen
+          name="ar-spike"
+          options={{
+            headerShown: false,
+          }}
+        />
       </Stack>
     </ThemeProvider>
   );
