@@ -3,6 +3,7 @@ import React from "react";
 import { WebView } from "react-native-webview";
 import { StyleSheet, View, Platform } from "react-native";
 import { useLocalSearchParams } from "expo-router";
+import { AR_HOST_URL } from "@/constants/Config";
 
 const ARWebView = () => {
   const { idx } = useLocalSearchParams<{ idx: string }>();
@@ -21,7 +22,7 @@ const ARWebView = () => {
   return (
     <View style={styles.container}>
       <WebView
-        source={{ uri: `https://7ce9-125-162-215-243.ngrok-free.app?animal=${idx}` }}
+        source={{ uri: `${AR_HOST_URL}?animal=${idx}` }}
         style={styles.webview}
         javaScriptEnabled={true}
         mediaPlaybackRequiresUserAction={false}
