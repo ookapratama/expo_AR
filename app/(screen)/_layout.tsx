@@ -5,17 +5,21 @@ import {
 } from "@react-navigation/native";
 import { Stack } from "expo-router";
 import React from "react";
-import { StatusBar } from "expo-status-bar";
+
+import { useColorScheme } from "@/hooks/useColorScheme";
+import { Colors } from "@/constants/Colors";
 
 const ScreenLayout = () => {
+  const colorScheme = useColorScheme();
+
   return (
-    <ThemeProvider value={ DefaultTheme}>
+    <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
       <Stack
         initialRouteName="home"
         screenOptions={{
           headerTitleStyle: { fontWeight: "bold" },
           headerTitleAlign: "center",
-          headerStyle: { backgroundColor: "#FA8F2A" },
+          headerStyle: { backgroundColor: Colors.primary.background },
           headerTintColor: "#fff",
         }}
       >
@@ -35,7 +39,6 @@ const ScreenLayout = () => {
           }}
         />
       </Stack>
-      <StatusBar style="auto" />
     </ThemeProvider>
   );
 };
