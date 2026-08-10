@@ -1,19 +1,14 @@
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView } from "react-native";
 import React, { useEffect, useState } from "react";
-import { Stack, useLocalSearchParams, useNavigation } from "expo-router";
+import { useLocalSearchParams, useNavigation } from "expo-router";
 import { ThemedView } from "@/components/ThemedView";
-import { ThemedText } from "@/components/ThemedText";
 import { TextInput, useTheme } from "react-native-paper";
 import Card from "@/components/Card";
-import {
-  heightPercentageToDP as h,
-  widthPercentageToDP as w,
-} from "@/constants/Responsive";
-import ParallaxScrollView from "@/components/ParallaxScrollView";
-import { AnimalIMages } from "@/constants/Images";
+import { heightPercentageToDP as h } from "@/constants/Responsive";
+import { AnimalImages } from "@/constants/Images";
 
 const ByCategory = () => {
-  const { id, category } = useLocalSearchParams();
+  const { category } = useLocalSearchParams<{ category: string }>();
   const navigation = useNavigation();
   const colors = useTheme();
 
@@ -23,7 +18,14 @@ const ByCategory = () => {
     navigation.setOptions({
       title: category,
     });
-  }, []);
+  }, [category]);
+
+  const filteredAnimals = AnimalImages.filter(
+    (item) =>
+      item.category === category &&
+      item.title.toLowerCase().includes(searchValue.toLowerCase())
+  );
+
   return (
     <ScrollView
       style={{
@@ -52,7 +54,7 @@ const ByCategory = () => {
           marginTop: h(3),
         }}
       >
-        {AnimalIMages.filter(item => item.category == category).map((item) => (
+        {filteredAnimals.map((item) => (
           <Card key={item.id} idx={item.id} title={item.title} url={item.url} />
         ))}
       </ThemedView>
@@ -61,5 +63,3 @@ const ByCategory = () => {
 };
 
 export default ByCategory;
-
-const styles = StyleSheet.create({});
