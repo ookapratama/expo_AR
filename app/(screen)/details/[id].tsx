@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
-import { View, Image, Animated, StyleSheet, ScrollView } from "react-native";
+import React, { useMemo, useRef } from "react";
+import { Image, Animated, StyleSheet } from "react-native";
 import { ThemedText } from "@/components/ThemedText";
 import { StatusBar } from "expo-status-bar";
 import { ThemedView } from "@/components/ThemedView";
@@ -7,6 +7,7 @@ import { Link, useLocalSearchParams } from "expo-router";
 import { AnimalImages } from "@/constants/Images";
 import { ActivityIndicator, Button } from "react-native-paper";
 import { heightPercentageToDP as h } from "@/constants/Responsive";
+import { Colors } from "@/constants/Colors";
 
 const HEADER_MAX_HEIGHT = 300;
 const HEADER_MIN_HEIGHT = 100;
@@ -21,18 +22,10 @@ interface AnimalData {
 
 const Detail = () => {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const [data, setData] = useState<AnimalData[]>([]);
-
-  const getData = async () => {
-    const data = AnimalImages.filter((item) => String(item.id) === id);
-    setData(data);
-  };
-
-  useEffect(() => {
-    if (id) {
-      getData();
-    }
-  }, [id]);
+  const data: AnimalData | null = useMemo(
+    () => AnimalImages.find((item) => String(item.id) === id) ?? null,
+    [id]
+  );
 
   const scrollY = useRef(new Animated.Value(0)).current;
 
@@ -55,7 +48,7 @@ const Detail = () => {
   });
 
   return (
-    <View style={styles.container}>
+    <ThemedView style={styles.container}>
       <StatusBar style="light" />
       <Animated.View
         style={[
@@ -69,8 +62,8 @@ const Detail = () => {
       >
         <Image
           source={
-            data[0]?.url
-              ? data[0].url
+            data?.url
+              ? data.url
               : require("../../../assets/images/404/error1.png")
           }
           style={styles.headerImage}
@@ -88,13 +81,13 @@ const Detail = () => {
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
       >
-        <View style={styles.contentContainer}>
-          {data == undefined ? (
+        <ThemedView style={styles.contentContainer}>
+          {data == null ? (
             <ActivityIndicator animating={true} color="red"></ActivityIndicator>
           ) : (
             <>
               <ThemedText type="title" style={styles.title}>
-                {data[0]?.title}
+                {data.title}
               </ThemedText>
               <ThemedView
                 style={{
@@ -110,7 +103,7 @@ const Detail = () => {
                   <ThemedText
                     style={{ fontWeight: "600", textTransform: "capitalize" }}
                   >
-                    {data[0]?.category}
+                    {data.category}
                   </ThemedText>
                 </ThemedView>
                 <ThemedView style={{ marginLeft: 5 }}>
@@ -120,7 +113,7 @@ const Detail = () => {
                   <ThemedText
                     style={{ fontWeight: "600", textTransform: "capitalize" }}
                   >
-                    Hidup di {data[0]?.classification}
+                    Hidup di {data.classification}
                   </ThemedText>
                 </ThemedView>
               </ThemedView>
@@ -149,16 +142,16 @@ const Detail = () => {
                 {"\u00A0"}
                 {"\u00A0"}
                 {"\u00A0"}
-                {data[0]?.desc}
+                {data.desc}
               </ThemedText>
             </>
           )}
-        </View>
+        </ThemedView>
       </Animated.ScrollView>
       <Link
         href={{
           pathname: "/(screen)/camera/[id]",
-          params: { idx: data[0]?.title },
+          params: { idx: data?.title },
         }}
       >
         <Button
@@ -166,7 +159,7 @@ const Detail = () => {
             width: "100%",
             justifyContent: "center",
             height: h(8),
-            backgroundColor: "#FA8F2A",
+            backgroundColor: Colors.primary.background,
             borderRadius: 0
           }}
           labelStyle={{ fontSize: 20, letterSpacing: 2 }}
@@ -176,14 +169,13 @@ const Detail = () => {
           Open AR Camera
         </Button>
       </Link>
-    </View>
+    </ThemedView>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "white",
   },
   header: {
     position: "absolute",
@@ -205,7 +197,6 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     padding: 20,
-    backgroundColor: "white",
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
     marginTop: -20,
