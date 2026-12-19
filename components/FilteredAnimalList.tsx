@@ -7,6 +7,7 @@ import Card from "@/components/Card";
 import { heightPercentageToDP as h } from "@/constants/Responsive";
 import { AnimalImages } from "@/constants/Images";
 import { useThemeColor } from "@/hooks/useThemeColor";
+import { filterAnimals } from "@/utils/filterAnimals";
 
 interface FilteredAnimalListProps {
   filterKey: "category" | "classification";
@@ -29,10 +30,11 @@ const FilteredAnimalList = ({
     });
   }, [filterValue]);
 
-  const filteredAnimals = AnimalImages.filter(
-    (item) =>
-      item[filterKey] === filterValue &&
-      item.title.toLowerCase().includes(searchValue.toLowerCase())
+  const filteredAnimals = filterAnimals(
+    AnimalImages,
+    filterKey,
+    filterValue,
+    searchValue
   );
 
   return (
