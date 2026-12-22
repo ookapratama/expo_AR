@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "animalAR",
+    "name": "AnimalAR",
     "slug": "animalAR",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "myapp",
+    "scheme": "animalar",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "splash": {
@@ -17,20 +17,20 @@
       "supportsTablet": true,
       "requireFullScreen": true,
       "infoPlist": {
-        "NSPhotoLibraryUsageDescription": "Allow $(PRODUCT_NAME) to access your photos",
-        "NSPhotoLibraryAddUsageDescription": "Allow $(PRODUCT_NAME) to save photos",
-        "NSCameraUsageDescription": "Allow $(PRODUCT_NAME) to use your camera",
-        "NSMicrophoneUsageDescription": "Allow $(PRODUCT_NAME) to use your microphone"
-      }
+        "NSCameraUsageDescription": "AnimalAR memakai kamera untuk mendeteksi marker dan menampilkan hewan 3D dalam AR."
+      },
+      "bundleIdentifier": "com.animalar.app"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/icon.jpg",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.anonymous.animalAR",
+      "package": "com.animalar.app",
       "permissions": [
-        "android.permission.CAMERA",
+        "android.permission.CAMERA"
+      ],
+      "blockedPermissions": [
         "android.permission.RECORD_AUDIO"
       ]
     },
@@ -51,17 +51,11 @@
         }
       ],
       [
-        "expo-screen-orientation",
-        {
-          "initialOrientation": "DEFAULT"
-        }
-      ],
-      [
         "expo-camera",
         {
-          "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera",
-          "microphonePermission": "Allow $(PRODUCT_NAME) to access your microphone",
-          "recordAudioAndroid": true
+          "cameraPermission": "AnimalAR memakai kamera untuk mendeteksi marker dan menampilkan hewan 3D dalam AR.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
         }
       ],
       [
@@ -69,9 +63,7 @@
         {
           "android": {
             "xRMode": [
-              "GVR",
-              "AR",
-              "OVR_MOBILE"
+              "AR"
             ]
           }
         }

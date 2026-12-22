@@ -8,7 +8,6 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { ThemedView } from '@/components/ThemedView';
-import { useBottomTabOverflow } from '@/components/ui/TabBarBackground';
 import { useColorScheme } from '@/hooks/useColorScheme';
 
 const HEADER_HEIGHT = 250;
@@ -26,7 +25,6 @@ export default function ParallaxScrollView({
   const colorScheme = useColorScheme() ?? 'light';
   const scrollRef = useAnimatedRef<Animated.ScrollView>();
   const scrollOffset = useScrollViewOffset(scrollRef);
-  const bottom = useBottomTabOverflow();
   const headerAnimatedStyle = useAnimatedStyle(() => {
     return {
       transform: [
@@ -48,9 +46,7 @@ export default function ParallaxScrollView({
     <ThemedView style={styles.container}>
       <Animated.ScrollView
         ref={scrollRef}
-        scrollEventThrottle={16}
-        scrollIndicatorInsets={{ bottom }}
-        contentContainerStyle={{ paddingBottom: bottom }}>
+        scrollEventThrottle={16}>
         <Animated.View
           style={[
             styles.header,
@@ -70,15 +66,16 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   header: {
-    height: HEADER_HEIGHT,
+    minHeight: HEADER_HEIGHT,
+    justifyContent: 'center',
     overflow: 'hidden',
-    borderEndEndRadius: 40,
-    borderStartEndRadius: 40,
+    borderBottomLeftRadius: 32,
+    borderBottomRightRadius: 32,
   },
   content: {
     flex: 1,
-    padding: 32,
-    gap: 16,
+    padding: 20,
+    gap: 24,
     overflow: 'hidden',
   },
 });

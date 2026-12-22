@@ -1,44 +1,55 @@
-import { Image, ImageSourcePropType, TouchableOpacity } from "react-native";
-import { ThemedView } from "./ThemedView";
+import { Image, ImageSourcePropType, Pressable, StyleSheet, View } from "react-native";
+import { Link, type Href } from "expo-router";
+
+import { Colors } from "@/constants/Colors";
+
 import { ThemedText } from "./ThemedText";
 
 interface BulletCategoryProps {
   title: string;
-  url: ImageSourcePropType;
-  idx: number | string;
+  icon: ImageSourcePropType;
+  href: Href;
 }
 
-const BulletCategory = ({ title, url, idx }: BulletCategoryProps) => {
-  return (
-    <ThemedView>
-      <TouchableOpacity
-        style={{
-          backgroundColor: "#fbca9d",
-          padding: 10,
-          width: 64,
-          height: 64,
-          borderRadius: 32,
-        }}
-      >
-        <Image
-          resizeMode="contain"
-          style={{ width: undefined, height: undefined, flex: 1 }}
-          source={url}
-        />
-      </TouchableOpacity>
-      <ThemedText
-        style={{
-          textTransform: "capitalize",
-          letterSpacing: 0.2,
-          textAlign: "center",
-          fontWeight: "400",
-          fontSize: 14,
-        }}
-      >
-        {title}
-      </ThemedText>
-    </ThemedView>
-  );
-};
+const BulletCategory = ({ title, icon, href }: BulletCategoryProps) => (
+  <Link asChild href={href}>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`Kategori ${title}`}
+      style={styles.tile}
+    >
+      <View style={styles.circle}>
+        <Image source={icon} resizeMode="contain" style={styles.icon} />
+      </View>
+      <ThemedText style={styles.title}>{title}</ThemedText>
+    </Pressable>
+  </Link>
+);
+
+const styles = StyleSheet.create({
+  tile: {
+    width: "33.33%",
+    alignItems: "center",
+    gap: 4,
+    paddingVertical: 8,
+  },
+  circle: {
+    width: 72,
+    height: 72,
+    borderRadius: 36,
+    padding: 12,
+    backgroundColor: Colors.iconCircle,
+  },
+  icon: {
+    width: "100%",
+    height: "100%",
+  },
+  title: {
+    fontSize: 14,
+    lineHeight: 20,
+    textAlign: "center",
+    textTransform: "capitalize",
+  },
+});
 
 export default BulletCategory;

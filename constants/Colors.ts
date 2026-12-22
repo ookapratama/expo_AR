@@ -1,38 +1,56 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
-
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+const forest = "#1F4D34";
+const leaf = "#A8D5B5";
+const orange = "#F28C28";
+const ink = "#1F1400";
 
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
+    text: "#1E2B22",
+    textMuted: "#4F5D52",
+    heading: forest,
+    background: "#FAF6EE",
+    surface: "#FFFDF8",
+    surfaceMuted: "#EFE9DB",
+    border: "#D9D1BF",
+    header: forest,
+    onHeader: "#FFFDF8",
+    badge: "#DCEBDD",
+    onBadge: forest,
+    tint: forest,
+    icon: "#4F5D52",
+    tabIconDefault: "#4F5D52",
+    tabIconSelected: forest,
   },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+    text: "#EDF1E8",
+    textMuted: "#B4C0B5",
+    heading: leaf,
+    background: "#121A15",
+    surface: "#1B261F",
+    surfaceMuted: "#24322A",
+    border: "#34453A",
+    header: "#17392A",
+    onHeader: "#F4F7EF",
+    badge: "#24422F",
+    onBadge: "#C5E6CE",
+    tint: leaf,
+    icon: "#B4C0B5",
+    tabIconDefault: "#B4C0B5",
+    tabIconSelected: leaf,
   },
   primary: {
-    text : '#ECEDEE',
-    background: '#FA8F2A',
-    tint: tintColorDark,
-    icon: '#ECEDEE',
+    text: ink,
+    background: orange,
+    tint: ink,
+    icon: ink,
   },
   secondary: {
-    text : '#ECEDEE',
-    background: '#fab06b',
-    tint: tintColorDark,
-    icon: '#ECEDEE',
-  }
+    text: "#FFFDF8",
+    background: forest,
+    tint: "#FFFDF8",
+    icon: "#FFFDF8",
+  },
+  iconCircle: "#F3EBD9",
+  imageScrim: "rgba(0,0,0,0.6)",
+  onImage: "#FFFFFF",
 };

@@ -8,11 +8,19 @@
     />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <title>Animal AR Web AR.js</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/aframe/1.4.2/aframe.min.js"></script>
-    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/aframe/1.4.2/aframe.min.js"
+      integrity="sha384-h9i4C9g01JCtnRS4pVvpve1lQqYK3CPS3SYkzku8rBcWq3Ql72pf2B4kAtj9pYbe"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.5/aframe/build/aframe-ar.js"
+      integrity="sha384-cb50shLQXphYaIrXbeCNT0YBudBjWNG3WaM75I/S9M3ImMqc4mzGCPHiMKW4PvSI"
+      crossorigin="anonymous"
+    ></script>
 
     <script>
-      AFRAME.registerComponent("camera-light", {
+      window.AFRAME?.registerComponent("camera-light", {
         init: function () {
           const lightEl = document.createElement("a-entity");
           lightEl.setAttribute("light", {
@@ -35,123 +43,147 @@
         },
       });
     </script>
+    <style>
+      .notice {
+        position: fixed;
+        top: 50%;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        text-align: center;
+        font-family: sans-serif;
+        color: #fff;
+        text-shadow: 0 0 4px #000;
+      }
+    </style>
   </head>
   <body style="margin: 0; overflow: hidden">
-    <script>
-      // Keep in sync with constants/Config.ts's AR_HOST_URL on the native
-      // app side (this is a standalone static HTML file, so it cannot
-      // import that constant directly).
-      const AR_HOST_URL = "https://7ce9-125-162-215-243.ngrok-free.app";
-      const urlObject = AR_HOST_URL + "/public/3d/";
-      const urlMarker = AR_HOST_URL + "/public/marker/";
+    <p id="notice" class="notice">Memuat model...</p>
 
-      function getQueryParam(param) {
-        const urlParams = new URLSearchParams(window.location.search);
-        return urlParams.get(param);
-      }
+    <script>
+      const MODEL_PATH = "./public/3d/";
+      const MARKER_PATH = "./public/marker/";
+      const MODEL_TIMEOUT_MS = 45000;
 
       const animalModels = {
-        "Kupu kupu": {
-          model: urlObject + "kupukupu/butterfly.glb",
-          marker: urlMarker + "pattern-kupukupu.patt",
+        "kupu-kupu": {
+          model: MODEL_PATH + "kupukupu/butterfly.glb",
+          marker: MARKER_PATH + "pattern-kupukupu.patt",
         },
-        "Penguin afrika": {
-          model: urlObject + "penguin/penguin.glb",
-          marker: urlMarker + "pattern-penguin.patt",
+        "penguin-afrika": {
+          model: MODEL_PATH + "penguin/penguin.glb",
+          marker: MARKER_PATH + "pattern-penguin.patt",
         },
-        "Kura kura": {
-          model: urlObject + "kurakura/kura2.glb",
-          marker: urlMarker + "pattern-kurakura.patt",
+        "kura-kura": {
+          model: MODEL_PATH + "kurakura/kura2.glb",
+          marker: MARKER_PATH + "pattern-kurakura.patt",
         },
-        Gajah: {
-          model: urlObject + "gajah/gajah1.glb",
-          marker: urlMarker + "pattern-gajah.patt",
+        monyet: {
+          model: MODEL_PATH + "monyet/monyet2.glb",
+          marker: MARKER_PATH + "pattern-monyet.patt",
         },
-        Monyet: {
-          model: urlObject + "monyet/monyet2.glb",
-          marker: urlMarker + "pattern-monyet.patt",
+        "elang-emas": {
+          model: MODEL_PATH + "elang/elang.glb",
+          marker: MARKER_PATH + "pattern-elangEmas.patt",
         },
-        "Elang emas": {
-          model: urlObject + "elang/elang.glb",
-          marker: urlMarker + "pattern-elangEmas.patt",
+        "burung-norfolk": {
+          model: MODEL_PATH + "norfolk/norfolk.glb",
+          marker: MARKER_PATH + "pattern-burungNorfolk.patt",
         },
-        "Burung norfolk": {
-          model: urlObject + "norfolk/norfolk.glb",
-          marker: urlMarker + "pattern-burungNorfolk.patt",
+        bunglon: {
+          model: MODEL_PATH + "bunglon/bunglon.glb",
+          marker: MARKER_PATH + "pattern-bunglon.patt",
         },
-        Bunglon: {
-          model: urlObject + "bunglon/bunglon.glb",
-          marker: urlMarker + "pattern-bunglon.patt",
+        "kuaus-raja": {
+          model: MODEL_PATH + "kuaus/kuaus.glb",
+          marker: MARKER_PATH + "pattern-kuausRaja.patt",
         },
-        "Kuaus raja": {
-          model: urlObject + "kuaus/kuaus.glb",
-          marker: urlMarker + "pattern-kuausRaja.patt",
-        },
-        "Ikan badut": {
-          model: urlObject + "ikan/ikan.glb",
-          marker: urlMarker + "pattern-badut.patt",
+        "ikan-badut": {
+          model: MODEL_PATH + "ikan/ikan.glb",
+          marker: MARKER_PATH + "pattern-badut.patt",
         },
       };
 
-      const selectedAnimal = getQueryParam("animal") || "Kupu kupu";
-      const modelPath =
-        animalModels[selectedAnimal]?.model || animalModels["Kupu kupu"].model;
-      const markerPath =
-        animalModels[selectedAnimal]?.marker ||
-        animalModels["Kupu kupu"].marker;
+      function notifyApp(type) {
+        window.ReactNativeWebView?.postMessage(JSON.stringify({ type }));
+      }
 
-      window.addEventListener("load", () => {
-        const camera = document.querySelector("[camera]");
-        const marker = document.querySelector("a-marker");
-        let check;
+      function showNotice(text) {
+        const notice = document.getElementById("notice");
+        notice.textContent = text;
+        notice.hidden = !text;
+      }
 
-        marker.addEventListener("markerFound", () => {
-          let cameraPosition = camera.object3D.position;
-          let markerPosition = marker.object3D.position;
-          let distance = cameraPosition.distanceTo(markerPosition);
+      function fail(text) {
+        showNotice(text);
+        notifyApp("error");
+      }
 
-          check = setInterval(() => {
-            cameraPosition = camera.object3D.position;
-            markerPosition = marker.object3D.position;
-            distance = cameraPosition.distanceTo(markerPosition);
-          }, 100);
+      function buildScene(assets) {
+        return `
+          <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
+            <a-assets timeout="30000">
+              <a-asset-item id="model" src="${assets.model}"></a-asset-item>
+            </a-assets>
+
+            <a-light type="ambient" color="#BBB" intensity="0.5"></a-light>
+
+            <a-marker id="dynamicMarker" type="pattern" url="${assets.marker}">
+              <a-entity
+                id="dynamicModel"
+                gltf-model="#model"
+                position="0 0 0"
+                rotation="-90 90 -90"
+                scale="0.5 0.5 0.5"
+                visible="true"
+              ></a-entity>
+            </a-marker>
+
+            <a-entity camera camera-light></a-entity>
+          </a-scene>
+        `;
+      }
+
+      function startAr(assets) {
+        document.body.insertAdjacentHTML("beforeend", buildScene(assets));
+
+        const marker = document.getElementById("dynamicMarker");
+        const model = document.getElementById("dynamicModel");
+
+        marker.addEventListener("markerFound", () => notifyApp("markerFound"));
+        marker.addEventListener("markerLost", () => notifyApp("markerLost"));
+        const modelTimeout = setTimeout(
+          () => fail("model terlalu lama dimuat"),
+          MODEL_TIMEOUT_MS
+        );
+        model.addEventListener("model-loaded", () => {
+          clearTimeout(modelTimeout);
+          showNotice("");
         });
-
-        marker.addEventListener("markerLost", () => {
-          clearInterval(check);
+        model.addEventListener("model-error", () => {
+          clearTimeout(modelTimeout);
+          fail("model gagal dimuat");
         });
-      });
-    </script>
+        notifyApp("ready");
+      }
 
-    <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: true;">
-      <a-assets>
-        <a-asset-item id="model" src=""></a-asset-item>
-      </a-assets>
+      window.addEventListener("camera-error", () =>
+        fail("kamera tidak bisa dibuka")
+      );
 
-      <a-light type="ambient" color="#BBB" intensity="0.5"></a-light>
+      const selectedAnimal = new URLSearchParams(window.location.search).get(
+        "animal"
+      );
 
-      <a-marker id="dynamicMarker" type="pattern" url="">
-        <a-entity
-          id="dynamicModel"
-          gltf-model=""
-          play-all-model-animations=""
-          position="0 0 0"
-          rotation="-90 90 -90"
-          scale="0.5 0.5 0.5"
-          look-at="[camera]"
-          visible="true"
-        ></a-entity>
-      </a-marker>
-
-      <a-entity camera camera-light></a-entity>
-    </a-scene>
-
-    <script>
-      document.getElementById("model").setAttribute("src", modelPath);
-      document.getElementById("dynamicMarker").setAttribute("url", markerPath);
-      document
-        .getElementById("dynamicModel")
-        .setAttribute("gltf-model", `#model`);
+      if (!window.AFRAME?.systems.arjs) {
+        fail("library AR gagal dimuat");
+      } else if (
+        Object.prototype.hasOwnProperty.call(animalModels, selectedAnimal)
+      ) {
+        startAr(animalModels[selectedAnimal]);
+      } else {
+        fail("model belum tersedia");
+      }
     </script>
   </body>
 </html>

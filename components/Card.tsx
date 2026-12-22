@@ -1,56 +1,74 @@
-import { Image, ImageSourcePropType } from "react-native";
-import React from "react";
-import { ThemedView } from "./ThemedView";
-import { ThemedText } from "./ThemedText";
-import {
-  widthPercentageToDP as w,
-  heightPercentageToDP as h,
-} from "@/constants/Responsive";
+import { Image, Pressable, StyleSheet, View } from "react-native";
 import { Link } from "expo-router";
-import { Colors } from "@/constants/Colors";
+
+import { type Animal, hasAR } from "@/constants/Images";
+
+import { ScanBadge } from "./ScanBadge";
+import { ThemedText } from "./ThemedText";
+import { useColors } from "./useColors";
 
 interface CardProps {
-  idx: string | number;
-  title: string;
-  url: ImageSourcePropType;
+  animal: Animal;
+  width: number;
 }
 
-const Card = ({ title, url, idx }: CardProps) => {
+const Card = ({ animal, width }: CardProps) => {
+  const colors = useColors();
+  const canScan = hasAR(animal);
+
   return (
-    <ThemedView style={{ marginBottom: h(2) }}>
-      <Link
-        href={{
-          pathname: "/(screen)/details/[id]",
-          params: { id: idx },
-        }}
-      >
-        <ThemedView
-          style={{
-            width: w(50),
-            height: h(16),
-            backgroundColor: Colors.primary.background,
-            borderRadius: 8,
-          }}
-        >
-          <Image
-            resizeMode="stretch"
-            style={{ width: "100%", height: "100%", borderRadius: 8 }}
-            source={url ? url : require('../assets/images/404/error1.png')}
-          />
-        </ThemedView>
-      </Link>
-      <ThemedText
-        type="defaultSemiBold"
+    <Link
+      asChild
+      href={{ pathname: "/(screen)/details/[id]", params: { id: animal.id } }}
+    >
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={
+          canScan ? `${animal.title}, bisa di-scan` : animal.title
+        }
+        android_ripple={{ color: colors.border }}
         style={{
-          fontSize: 18,
-          marginVertical: h(1),
-          textTransform: "capitalize",
+          ...styles.card,
+          width,
+          backgroundColor: colors.surface,
+          borderColor: colors.border,
         }}
       >
-        {title}
-      </ThemedText>
-    </ThemedView>
+        <View style={[styles.frame, { backgroundColor: colors.surfaceMuted }]}>
+          <Image source={animal.url} resizeMode="cover" style={styles.image} />
+        </View>
+        <View style={styles.body}>
+          <ThemedText type="defaultSemiBold" style={styles.title}>
+            {animal.title}
+          </ThemedText>
+          {canScan && <ScanBadge />}
+        </View>
+      </Pressable>
+    </Link>
   );
 };
+
+const styles = StyleSheet.create({
+  card: {
+    borderWidth: 1,
+    borderRadius: 16,
+    overflow: "hidden",
+  },
+  frame: {
+    width: "100%",
+    aspectRatio: 4 / 3,
+  },
+  image: {
+    width: "100%",
+    height: "100%",
+  },
+  body: {
+    gap: 8,
+    padding: 12,
+  },
+  title: {
+    textTransform: "capitalize",
+  },
+});
 
 export default Card;

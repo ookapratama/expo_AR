@@ -1,156 +1,137 @@
-import { Image, StyleSheet } from "react-native";
-
-import { HelloWave } from "@/components/HelloWave";
-import ParallaxScrollView from "@/components/ParallaxScrollView";
-import { ThemedText } from "@/components/ThemedText";
-import { ThemedView } from "@/components/ThemedView";
+import { Image, Pressable, StyleSheet, View } from "react-native";
 import { Link } from "expo-router";
-import { getGreeting } from "@/constants/Greetings";
-import { useTheme } from "react-native-paper";
+import Swiper from "react-native-swiper";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
 import BulletCategory from "@/components/BulletCategory";
 import CarouselItems from "@/components/CarouselItems";
-import { ImageSlides } from "@/constants/Images";
+import ParallaxScrollView from "@/components/ParallaxScrollView";
+import { ThemedText } from "@/components/ThemedText";
 import { Categories } from "@/constants/Categories";
-import Swiper from "react-native-swiper";
-import {
-  widthPercentageToDP as w,
-  heightPercentageToDP as h,
-} from "@/constants/Responsive";
 import { Colors } from "@/constants/Colors";
+import { getGreeting } from "@/constants/Greetings";
+import { ImageSlides } from "@/constants/Images";
 
-export default function HomeScreen() {
-  const theme = useTheme();
+const INSTAGRAM_URL = "https://www.instagram.com/bontomarannueducationpark/";
+
+const HomeHeader = () => {
+  const insets = useSafeAreaInsets();
 
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: Colors.primary.background, dark: "#1D3D47" }}
-      headerImage={
-        <ThemedView
-          style={{ marginTop: 80, paddingHorizontal: 20 }}
-          lightColor={Colors.primary.background}
-          darkColor="#1D3D47"
-        >
-          <ThemedText lightColor="#fff" darkColor="#000" type="subtitle">
-            Hi, {getGreeting()}
-          </ThemedText>
-          <ThemedText
-            style={{ marginTop: 20 }}
-            lightColor="#fff"
-            darkColor="#000"
-            type="title"
-          >
-            Welcome To Kebun Binatang Bonto Marannu
-          </ThemedText>
-        </ThemedView>
-      }
+    <View style={[styles.header, { paddingTop: insets.top + 24 }]}>
+      <ThemedText
+        type="subtitle"
+        lightColor={Colors.light.onHeader}
+        darkColor={Colors.dark.onHeader}
+      >
+        Halo, {getGreeting().toLowerCase()}!
+      </ThemedText>
+      <ThemedText
+        type="title"
+        accessibilityRole="header"
+        lightColor={Colors.light.onHeader}
+        darkColor={Colors.dark.onHeader}
+      >
+        Selamat datang di Kebun Binatang Bonto Marannu
+      </ThemedText>
+    </View>
+  );
+};
+
+const SectionTitle = ({ children }: { children: string }) => (
+  <ThemedText type="subtitle" accessibilityRole="header">
+    {children}
+  </ThemedText>
+);
+
+const Gallery = () => (
+  <View style={styles.gallery}>
+    <Swiper
+      dotColor={Colors.onImage}
+      activeDotColor={Colors.primary.background}
     >
-      {/* Start Cateogry hewan */}
-      <ThemedView style={styles.stepContainer}>
-        {/* category label */}
-        <ThemedView
-          id="containerLabel"
-          style={[
-            styles.titleContainer,
-            { justifyContent: "space-between", marginBottom: 5 },
-          ]}
-        >
-          <ThemedText type="subtitle">Kategori Hewan</ThemedText>
-          <ThemedText type="link" style={{ textDecorationLine: "underline" }}>
-            Lihat semua
-          </ThemedText>
-        </ThemedView>
-        {/* Category item */}
-        <ThemedView style={styles.containerCategory}>
+      {ImageSlides.map((item) => (
+        <Image
+          key={item.id}
+          accessibilityLabel={`Foto galeri wisata ${item.id}`}
+          accessible
+          source={item.url}
+          resizeMode="cover"
+          style={styles.galleryImage}
+        />
+      ))}
+    </Swiper>
+  </View>
+);
+
+export default function HomeScreen() {
+  return (
+    <ParallaxScrollView
+      headerBackgroundColor={{
+        light: Colors.light.header,
+        dark: Colors.dark.header,
+      }}
+      headerImage={<HomeHeader />}
+    >
+      <View style={styles.section}>
+        <SectionTitle>Kategori Hewan</SectionTitle>
+        <View style={styles.categories}>
           {Categories.map((item) => (
-            <Link
+            <BulletCategory
               key={item.id}
+              title={item.title}
+              icon={item.icon}
               href={{
                 pathname: "/(screen)/byCategory/[category]",
                 params: { id: item.id, category: item.category },
               }}
-            >
-              <BulletCategory title={item.title} url={item.icon} idx={item.id} />
-            </Link>
+            />
           ))}
-        </ThemedView>
-      </ThemedView>
-      {/* End Cateogry hewan */}
+        </View>
+      </View>
 
-      {/* Start klasifikasi hewan */}
-      <ThemedView style={[styles.stepContainer, { marginTop: 5 }]}>
-        {/* category label */}
-        <ThemedView
-          id="containerLabel"
-          style={[styles.titleContainer, { justifyContent: "space-between" }]}
-        >
-          <ThemedText type="subtitle">Klasifikasi Hewan</ThemedText>
-          <ThemedText type="link" style={{ textDecorationLine: "underline" }}>
-            Lihat semua
-          </ThemedText>
-        </ThemedView>
+      <View style={styles.section}>
+        <SectionTitle>Klasifikasi Hewan</SectionTitle>
         <CarouselItems />
-      </ThemedView>
-      {/* End klasifikasi hewan */}
+      </View>
 
-      {/* Start galeri zoo */}
-      <ThemedView style={styles.stepContainer}>
-        <ThemedView
-          id="containerLabel"
-          style={[styles.titleContainer, { justifyContent: "space-between" }]}
-        >
-          <ThemedText type="subtitle">Galeri Wisata</ThemedText>
-          <Link href={"https://www.instagram.com/bontomarannueducationpark/"}>
-            <ThemedText type="link" style={{ textDecorationLine: "underline" }}>
-              Lihat lebih lengkap
-            </ThemedText>
-          </Link>
-        </ThemedView>
-        <ThemedView style={{ height: h(22), borderRadius: 20 }}>
-          <Swiper
-            autoplay
-            dotColor="#ccc"
-            activeDotColor={Colors.primary.background}
-            showsPagination={true}
-            autoplayTimeout={4}
-          >
-            {ImageSlides.map((item) => (
-              <ThemedView
-                key={item.id}
-                style={{ flex: 1, justifyContent: "center", borderRadius: 20 }}
-              >
-                <Image
-                  source={item.url}
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    resizeMode: "cover",
-                    borderRadius: 20,
-                  }}
-                />
-              </ThemedView>
-            ))}
-          </Swiper>
-        </ThemedView>
-      </ThemedView>
-      {/* End galeri zoo */}
+      <View style={styles.section}>
+        <SectionTitle>Galeri Wisata</SectionTitle>
+        <Gallery />
+        <Link asChild href={INSTAGRAM_URL}>
+          <Pressable accessibilityRole="link" style={styles.moreLink}>
+            <ThemedText type="link">Lihat lebih lengkap di Instagram</ThemedText>
+          </Pressable>
+        </Link>
+      </View>
     </ParallaxScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: "row",
-    alignItems: "center",
+  header: {
+    gap: 8,
+    paddingHorizontal: 20,
+    paddingBottom: 32,
+  },
+  section: {
     gap: 8,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  containerCategory: {
-    display: "flex",
+  categories: {
     flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexWrap: "wrap",
+  },
+  gallery: {
+    aspectRatio: 16 / 9,
+    borderRadius: 20,
+    overflow: "hidden",
+  },
+  galleryImage: {
+    width: "100%",
+    height: "100%",
+  },
+  moreLink: {
+    minHeight: 48,
+    justifyContent: "center",
   },
 });

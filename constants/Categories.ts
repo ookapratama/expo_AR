@@ -7,8 +7,8 @@ export const Categories = [
   },
   {
     id: 2,
-    title: "reptile",
-    category: "Reptile",
+    title: "reptil",
+    category: "Reptil",
     icon: require("../assets/images/icon/reptile.png"),
   },
   {
